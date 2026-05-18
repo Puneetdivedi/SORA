@@ -1,0 +1,96 @@
+:root{
+  --bg:#040812;
+  --panel:rgba(255,255,255,0.04);
+  --glass:rgba(255,255,255,0.06);
+  --muted:rgba(255,255,255,0.6);
+  --accent-primary:#00f0ff;
+  --accent-accent:#8b5cf6;
+  --neon:#00e5ff;
+}
+.dark{
+  --bg:#02040a;
+  --panel:rgba(255,255,255,0.03);
+  --glass:rgba(255,255,255,0.04);
+  --muted:rgba(255,255,255,0.65);
+  --accent-primary:#7cfcff;
+  --accent-accent:#a78bfa;
+  --neon:#66f0ff;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);-webkit-font-smoothing:antialiased}
+.preview-root{min-height:100%;display:flex;align-items:center;justify-content:center;padding:28px;position:relative}
+
+/* decorative animated background */
+.bg-decor{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(800px 400px at 10% 10%, rgba(139,92,246,0.12), transparent 10%),
+  radial-gradient(600px 300px at 90% 80%, rgba(0,240,255,0.06), transparent 12%),
+  linear-gradient(180deg, rgba(4,6,12,0.95), rgba(2,4,8,0.9));
+  mix-blend-mode:screen;filter:blur(18px);z-index:0;animation:slowShift 14s linear infinite}
+
+@keyframes slowShift{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+.page{display:flex;gap:28px;align-items:flex-start;max-width:1200px;width:100%;padding:8px;z-index:2}
+.panel{width:390px;max-width:92vw;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:22px;box-shadow:0 28px 80px rgba(2,6,23,0.6);overflow:visible;border:1px solid rgba(255,255,255,0.04);transition:transform .18s ease, box-shadow .18s ease}
+.panel:hover{transform:translateY(-6px);box-shadow:0 38px 100px rgba(2,6,23,0.7)}
+.app-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+.app-header .left{display:flex;align-items:center;gap:14px}
+.avatar{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent-primary),var(--accent-accent));color:#021627;display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 8px 28px rgba(0,224,255,0.10);font-family:Orbitron, Inter, sans-serif}
+.title{font-weight:800;font-size:16px;color:var(--neon);text-shadow:0 2px 12px rgba(0,224,255,0.06);letter-spacing:0.6px}
+.icon-btn{background:transparent;border:none;font-size:18px;cursor:pointer;padding:6px;border-radius:10px;color:var(--muted)}
+
+.phone-frame{display:flex;flex-direction:column;width:100%;height:720px;padding:12px;align-items:center}
+.phone-screen{flex:1;margin:0;border-radius:24px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,0.04);backdrop-filter: blur(8px);box-shadow:0 18px 60px rgba(2,6,23,0.6);width:360px;max-width:92vw}
+.dark .phone-screen{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00))}
+.status-bar{height:44px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;color:var(--muted);font-size:13px}
+
+.chat-area{flex:1;padding:18px 18px 22px;overflow:auto;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.bubble{max-width:78%;padding:12px 14px;border-radius:14px;animation:fadeIn .18s ease-out;word-break:break-word;backdrop-filter: blur(6px)}
+.bubble.assistant{align-self:flex-start;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--accent-primary);border:1px solid rgba(124,58,237,0.08);box-shadow:0 6px 26px rgba(124,58,237,0.06), 0 2px 8px rgba(0,224,255,0.04)}
+.dark .bubble.assistant{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--neon);border:1px solid rgba(124,58,237,0.06)}
+.bubble.user{align-self:flex-end;background:linear-gradient(135deg,var(--accent-primary),var(--accent-accent));color:#021627;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 30px rgba(0,224,255,0.07)}
+.bubble-text{white-space:pre-wrap;font-size:14px;line-height:1.35;font-family:Inter, system-ui}
+
+.composer{display:flex;padding:12px;border-top:1px solid rgba(255,255,255,0.03);gap:10px;background:linear-gradient(180deg,rgba(255,255,255,0.01), rgba(255,255,255,0.00));position:sticky;bottom:0;z-index:10}
+.compose-input{flex:1;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,0.04);background:rgba(2,6,12,0.45);color:var(--muted);font-size:14px}
+.compose-input:focus{outline:none;box-shadow:0 8px 40px rgba(0,224,255,0.06);border-color:var(--neon)}
+.send-btn{background:linear-gradient(135deg,var(--neon),var(--accent-accent));color:#021627;padding:10px 14px;border-radius:12px;border:none;font-weight:700;box-shadow:0 8px 28px rgba(0,224,255,0.08)}
+
+.bottom-nav{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,0.02);background:transparent}
+.nav-item{flex:1;padding:10px;border-radius:12px;background:transparent;border:none;color:var(--muted);cursor:pointer;font-weight:600}
+.nav-item.active{background:rgba(99,102,241,.08);color:var(--accent-primary)}
+
+.info{width:420px;background:transparent;color:var(--muted);padding-top:8px}
+.info h2{margin:6px 0 8px}
+.info p{margin:0 0 12px}
+.info ul{margin:0;padding-left:18px}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Typing dots */
+.bubble.assistant[data-typing="true"]{font-style:italic;opacity:0.95}
+.typing-dots{display:inline-block;width:46px}
+.typing-dots span{display:inline-block;width:9px;height:9px;margin:0 4px;background:var(--muted);border-radius:50%;opacity:0.6;transform:translateY(0);animation:typing 1.05s infinite}
+.typing-dots span:nth-child(2){animation-delay:0.12s}
+.typing-dots span:nth-child(3){animation-delay:0.24s}
+
+@keyframes typing{0%{transform:translateY(0);opacity:0.35}50%{transform:translateY(-6px);opacity:1}100%{transform:translateY(0);opacity:0.35}}
+
+/* Responsive: adapt layout for small screens and scale phone frame */
+@media (max-width: 980px){
+  .page{flex-direction:column;align-items:center}
+  .panel{width:92vw;max-width:640px}
+  .info{display:none}
+}
+
+@media (max-width: 420px){
+  .panel{width:96vw;border-radius:12px;padding:10px}
+  .phone-frame{height:calc(100vh - 140px)}
+  .phone-screen{border-radius:14px}
+  .compose-input{padding:10px}
+}
+
+@media (min-width:1200px){
+  .panel{width:420px}
+}
+
+

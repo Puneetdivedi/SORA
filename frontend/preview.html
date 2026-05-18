@@ -1,0 +1,194 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sora Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true"></div>
+
+  <!-- Boot / cinematic startup -->
+  <div id="boot" style="position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#02040a,#051127);">
+    <div style="text-align:center;color:var(--neon);">
+      <div style="font-size:48px;font-weight:800;font-family:Orbitron, Inter;">Sora</div>
+      <div style="margin-top:12px;opacity:0.9">Initializing neural core...</div>
+      <div style="height:20px;margin-top:18px;display:flex;align-items:center;justify-content:center">
+        <div id="boot-bar" style="width:260px;height:8px;background:rgba(255,255,255,0.04);border-radius:10px;overflow:hidden">
+          <div id="boot-progress" style="height:100%;width:0;background:linear-gradient(90deg,var(--neon), var(--accent-accent));border-radius:10px;transition:width 0.2s linear"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="preview-root">
+    <div class="page">
+      <div class="panel">
+        <header class="app-header">
+          <div class="left">
+            <div class="avatar">S</div>
+            <div class="title">Sora</div>
+          </div>
+          <div class="right">
+            <button class="icon-btn" id="themeToggle">☀️</button>
+          </div>
+        </header>
+
+        <main class="phone-frame">
+          <div class="phone-screen">
+            <div class="status-bar"><div>9:41</div><div>● ● ●</div></div>
+            <div id="lottieOrb" aria-hidden="true" style="position:absolute;right:18px;top:64px;z-index:8;pointer-events:none;width:96px;height:96px"></div>
+
+            <div class="chat-area" id="chatArea">
+              <div class="bubble assistant"><div class="bubble-text">Hi — I'm Sora. How can I help today?</div></div>
+              <div class="bubble user"><div class="bubble-text">Remind me to call Alex at 3pm.</div></div>
+              <div class="bubble assistant"><div class="bubble-text">Got it — reminder set for 3:00 PM.</div></div>
+              <div class="bubble user"><div class="bubble-text">Plan my day.</div></div>
+              <div class="bubble assistant"><div class="bubble-text">Here's a suggested schedule: 1) Emails 2) Project work 3) Exercise</div></div>
+            </div>
+            <div class="composer">
+              <input id="composeInput" class="compose-input" placeholder="Ask Sora anything..." />
+              <button id="sendBtn" class="send-btn">Send</button>
+              <button id="micBtn" class="icon-btn" title="Voice">🎙️</button>
+            </div>
+            </div>
+          </div>
+
+          <nav class="bottom-nav">
+            <button class="nav-item active">Chat</button>
+            <button class="nav-item">Notes</button>
+            <button class="nav-item">Reminders</button>
+            <button class="nav-item">Plan</button>
+          </nav>
+        </main>
+      </div>
+
+      <aside class="info">
+        <h2>Mobile Preview</h2>
+        <p>This interactive preview simulates how the Sora mobile app will look on Android or iPhone.</p>
+        <ul>
+          <li>Mobile-first layout</li>
+          <li>Smooth animations and responsive frame</li>
+          <li>Light / Dark modes</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.10.1/lottie.min.js"></script>
+  <script>
+  // Boot sequence
+  (function(){
+    const boot = document.getElementById('boot')
+    const bar = document.getElementById('boot-progress')
+    let v = 0
+    const t = setInterval(()=>{
+      v += Math.random()*14
+      if(v>=100){ v=100; bar.style.width='100%'; clearInterval(t); setTimeout(()=>boot.style.display='none',680) }
+      else bar.style.width = v + '%'
+    },140)
+  })()
+
+  // Initialize Lottie orb
+  const orbAnim = lottie.loadAnimation({
+    container: document.getElementById('lottieOrb'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    path: 'https://assets8.lottiefiles.com/packages/lf20_1pxqjqps.json'
+  })
+
+  // Mock AI responder with some smart patterns for offline demo
+  function mockAIResponse(input){
+    const txt = input.toLowerCase()
+    if(/remind|reminder|call|alarm/.test(txt)) return "Okay — I've scheduled that reminder. I'll ping you at the right time.";
+    if(/plan|schedule|day/.test(txt)) return "Here's a suggested schedule: 9–10 Focus work, 10–11 Emails, 11–12 Meeting, 2–4 Deep work, 5–6 Exercise.";
+    if(/note|remember/.test(txt)) return "Saved to Notes — you can ask me later to summarize or find it.";
+    if(/hi|hello|hey/.test(txt)) return "Hey! Sora here. I can help with reminders, notes, and planning. What would you like?";
+    // fallback: generate a friendly summary-like reply
+    return "I read that as: '" + input + "'. I can help expand that into a plan, set a reminder, or save it as a note.";
+  }
+
+  function appendBubble(role, text, opts={}){
+    const chat = document.getElementById('chatArea')
+    const el = document.createElement('div')
+    el.className = 'bubble ' + (role==='user' ? 'user' : 'assistant')
+    el.style.opacity = 0
+    el.style.transform = 'translateY(8px)'
+    const inner = document.createElement('div')
+    inner.className = 'bubble-text'
+    inner.textContent = text
+    el.appendChild(inner)
+    chat.appendChild(el)
+    // animate in
+    requestAnimationFrame(()=>{
+      el.style.transition = 'opacity .28s ease, transform .28s ease'
+      el.style.opacity = 1
+      el.style.transform = 'translateY(0)'
+      chat.scrollTop = chat.scrollHeight
+    })
+    return el
+  }
+
+  async function sendMessage(text){
+    // append user bubble
+    appendBubble('user', text)
+
+    // assistant typing
+    const typingBubble = appendBubble('assistant', '...', {})
+    // animate orb to 'thinking'
+    orbAnim.setSpeed(1.8)
+
+    // try backend first
+    try{
+      const res = await fetch('http://127.0.0.1:8000/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:text})})
+      if(res.ok){
+        const data = await res.json()
+        typingBubble.querySelector('.bubble-text').textContent = data.response || mockAIResponse(text)
+      } else {
+        typingBubble.querySelector('.bubble-text').textContent = mockAIResponse(text)
+      }
+    }catch(e){
+      // fallback to mock
+      await new Promise(r=>setTimeout(r, 600 + Math.random()*800))
+      typingBubble.querySelector('.bubble-text').textContent = mockAIResponse(text)
+    }
+
+    // relax orb
+    orbAnim.setSpeed(1)
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', ()=>{
+    const input = document.getElementById('composeInput')
+    const text = input.value.trim() || 'Hi'
+    input.value = ''
+    sendMessage(text)
+  })
+
+  // enter key
+  document.getElementById('composeInput').addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'){
+      e.preventDefault(); document.getElementById('sendBtn').click()
+    }
+  })
+
+  // theme toggle
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    document.body.classList.toggle('dark')
+  })
+
+  // mic button: pulse orb and show a friendly message
+  document.getElementById('micBtn').addEventListener('click', ()=>{
+    orbAnim.setDirection(1)
+    orbAnim.play()
+    orbAnim.setSpeed(2.4)
+    setTimeout(()=>orbAnim.setSpeed(1), 900)
+    appendBubble('assistant', "Voice mode: listening... (demo)")
+  })
+  </script>
+</body>
+</html>

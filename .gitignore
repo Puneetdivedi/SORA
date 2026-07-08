@@ -1,0 +1,39 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+build/
+.next/
+*.local
+
+# ---- Databases / data ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Env / secrets ----
+.env
+.env.*
+!.env.example
+
+# ---- Android ----
+*.apk
+*.keystore
+.gradle/
+local.properties
+
+# ---- Editor / OS ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
